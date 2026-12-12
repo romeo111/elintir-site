@@ -11,6 +11,7 @@ import gzip
 import io
 import json
 import os
+import re
 import shutil
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -32,8 +33,15 @@ IDS = {
     68369, 68370, 68371, 68372, 68373, 68374, 68375,
     100084, 100085, 100086, 100087, 100088, 100089, 100090,
     100091, 100092, 100093, 100094, 100095, 100096, 100097, 100098,
+    # Third batch, launched 2026-12-03 (2026-275A..S). Seventeen catalogued objects on one
+    # orbit; the reports say sixteen satellites. In July the Fregat stage got a separate,
+    # later number (100142), but here it may be one of these: once the catalogue names an
+    # object "... R/B" or "... DEB", select_tracked() drops it from the map on its own.
+    # Checked 2026-12-12: 101574 (2026-275S) is "FREGAT R/B"; 101558..101573 are RASSVET-3 33..48.
+    *range(101558, 101575),
 }
-LAUNCHES = ("2023-091", "2024-092", "2026-061", "2026-165")
+LAUNCHES = ("2023-091", "2024-092", "2026-061", "2026-165", "2026-275")
+NON_SATELLITE = re.compile(r"\b(R/B|DEB)\b")
 ALERT_SOURCES = (("kyiv_city", 31), ("kyiv_oblast", 14), ("lviv_oblast", 27))
 TS = load.timescale(builtin=True)
 
@@ -75,13 +83,48 @@ def fetch_gp():
     for launch in LAUNCHES:
         url = f"https://celestrak.org/NORAD/elements/gp.php?INTDES={launch}&FORMAT=CSV"
         body, _, _ = request_bytes(url)
-        for row in csv.DictReader(io.StringIO(body.decode("utf-8-sig"))):
+        text = body.decode("utf-8-sig")
+        if not text.startswith("OBJECT_NAME"):
+            raise RuntimeError(f"CelesTrak GP returned no table for {launch}; retaining the prior release")
+        for row in csv.DictReader(io.StringIO(text)):
             if int(row["NORAD_CAT_ID"]) in IDS:
                 records[int(row["NORAD_CAT_ID"])] = row
-    missing = IDS - records.keys()
-    if missing:
-        raise RuntimeError(f"CelesTrak GP lacks {len(missing)} tracked objects; retaining the prior release")
-    return [records[sat_id] for sat_id in sorted(IDS)]
+    return [records[sat_id] for sat_id in sorted(records)]
+
+
+def satcat_decay_date(sat_id):
+    """DECAY_DATE from the CelesTrak SATCAT, or None if the object is not known to have decayed."""
+    body, _, _ = request_bytes(f"https://celestrak.org/satcat/records.php?CATNR={sat_id}&FORMAT=JSON")
+    text = body.decode("utf-8-sig").strip()
+    if not text.startswith("["):
+        return None
+    rows = json.loads(text)
+    return (rows[0].get("DECAY_DATE") or None) if rows else None
+
+
+def select_tracked(records, decay_lookup):
+    """Split the GP input into tracked satellites and the objects that left the map, with reasons.
+
+    An object missing from GP is dropped only when the SATCAT records its decay; any other gap
+    still refuses the run, so a partial CelesTrak answer keeps the prior release as before. A
+    decayed satellite used to freeze the whole tracker on stale elements, silently.
+    """
+    by_id = {int(r["NORAD_CAT_ID"]): r for r in records if int(r["NORAD_CAT_ID"]) in IDS}
+    excluded = [{"id": i, "name": r.get("OBJECT_NAME", "")} for i, r in sorted(by_id.items())
+                if NON_SATELLITE.search(r.get("OBJECT_NAME") or "")]
+    for entry in excluded:
+        del by_id[entry["id"]]
+    decayed, unexplained = [], []
+    for sat_id in sorted(IDS - by_id.keys() - {e["id"] for e in excluded}):
+        when = decay_lookup(sat_id) if decay_lookup else None
+        if when:
+            decayed.append({"id": sat_id, "decayDate": when})
+        else:
+            unexplained.append(sat_id)
+    if unexplained:
+        raise RuntimeError(f"GP input lacks {len(unexplained)} tracked objects with no recorded decay "
+                           f"({', '.join(map(str, unexplained))}); retaining the prior release")
+    return [by_id[i] for i in sorted(by_id)], decayed, excluded
 
 
 def parse_epoch(record):
@@ -187,12 +230,10 @@ def main():
         records = json.loads(args.gp_file.read_text(encoding="utf-8"))
     else:
         records = fetch_gp()
-    if len({int(record["NORAD_CAT_ID"]) for record in records} & IDS) != len(IDS):
-        raise RuntimeError("GP input does not cover all tracked objects")
-    records = sorted((record for record in records if int(record["NORAD_CAT_ID"]) in IDS),
-                     key=lambda record: int(record["NORAD_CAT_ID"]))
+    records, decayed, excluded = select_tracked(records, None if args.gp_file else satcat_decay_date)
     if not args.gp_file:
-        write_json(output / "latest-gp.json", {"fetchedUtc": iso(utcnow()), "records": records})
+        write_json(output / "latest-gp.json", {"fetchedUtc": iso(utcnow()), "records": records,
+                                               "decayed": decayed, "excluded": excluded})
         daily = output / "gp-daily" / f"{anchor.isoformat()}.json"
         now = utcnow()
         noon = datetime(anchor.year, anchor.month, anchor.day, 12, tzinfo=timezone.utc)
@@ -223,10 +264,18 @@ def main():
         except Exception as exc:
             if not alerts_path.exists():
                 raise
-            print(f"Alert refresh failed; retaining previous snapshot: {exc}")
+            print(f"::warning::Alert refresh failed; retaining previous snapshot: {exc}")
+            alerts_status = "failed, retained"
     elif not alerts_path.exists():
         write_json(alerts_path, {"sources": [], "regions": [], "alerts": []})
         alerts_status = "unavailable"
+    if alerts_status not in ("updated", "fixture"):
+        # Without ALERTS_API_TOKEN the alerts silently froze at the first manual snapshot
+        # (2026-11-23) while every run reported success. Say so in the run's annotations.
+        snapshot = json.loads(alerts_path.read_text(encoding="utf-8")).get("sources") or []
+        newest = max((s.get("fetchedUtc", "") for s in snapshot), default="never")
+        reason = "ALERTS_API_TOKEN is not set" if not token else "the refresh failed"
+        print(f"::warning::Alerts not refreshed ({reason}); the published snapshot dates from {newest}")
     for stale in output.glob("20??-??-??.json"):
         if not anchor - timedelta(days=7) <= date.fromisoformat(stale.stem) <= anchor + timedelta(days=7):
             stale.unlink()
@@ -239,8 +288,13 @@ def main():
         "lastDate": (anchor + timedelta(days=7)).isoformat(),
         "historicalSource": "daily public GP snapshots", "forecastSource": iso(utcnow()),
         "sampleIntervalSeconds": 60,
+        "alertsStatus": alerts_status,
+        "trackedObjects": len(records),
+        "decayedObjects": [entry["id"] for entry in decayed],
+        "excludedObjects": [entry["id"] for entry in excluded],
     })
-    print(f"Updated {anchor.isoformat()}: {len(records)} tracked objects, 15 day files, alerts {alerts_status}")
+    print(f"Updated {anchor.isoformat()}: {len(records)} tracked objects "
+          f"({len(decayed)} decayed, {len(excluded)} not satellites), 15 day files, alerts {alerts_status}")
 
 
 if __name__ == "__main__":
