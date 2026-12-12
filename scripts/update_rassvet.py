@@ -37,6 +37,7 @@ IDS = {
     # orbit; the reports say sixteen satellites. In July the Fregat stage got a separate,
     # later number (100142), but here it may be one of these: once the catalogue names an
     # object "... R/B" or "... DEB", select_tracked() drops it from the map on its own.
+    # Checked 2026-12-12: 101574 (2026-275S) is "FREGAT R/B"; 101558..101573 are RASSVET-3 33..48.
     *range(101558, 101575),
 }
 LAUNCHES = ("2023-091", "2024-092", "2026-061", "2026-165", "2026-275")
@@ -263,10 +264,18 @@ def main():
         except Exception as exc:
             if not alerts_path.exists():
                 raise
-            print(f"Alert refresh failed; retaining previous snapshot: {exc}")
+            print(f"::warning::Alert refresh failed; retaining previous snapshot: {exc}")
+            alerts_status = "failed, retained"
     elif not alerts_path.exists():
         write_json(alerts_path, {"sources": [], "regions": [], "alerts": []})
         alerts_status = "unavailable"
+    if alerts_status not in ("updated", "fixture"):
+        # Without ALERTS_API_TOKEN the alerts silently froze at the first manual snapshot
+        # (2026-11-23) while every run reported success. Say so in the run's annotations.
+        snapshot = json.loads(alerts_path.read_text(encoding="utf-8")).get("sources") or []
+        newest = max((s.get("fetchedUtc", "") for s in snapshot), default="never")
+        reason = "ALERTS_API_TOKEN is not set" if not token else "the refresh failed"
+        print(f"::warning::Alerts not refreshed ({reason}); the published snapshot dates from {newest}")
     for stale in output.glob("20??-??-??.json"):
         if not anchor - timedelta(days=7) <= date.fromisoformat(stale.stem) <= anchor + timedelta(days=7):
             stale.unlink()
@@ -279,6 +288,7 @@ def main():
         "lastDate": (anchor + timedelta(days=7)).isoformat(),
         "historicalSource": "daily public GP snapshots", "forecastSource": iso(utcnow()),
         "sampleIntervalSeconds": 60,
+        "alertsStatus": alerts_status,
         "trackedObjects": len(records),
         "decayedObjects": [entry["id"] for entry in decayed],
         "excludedObjects": [entry["id"] for entry in excluded],
