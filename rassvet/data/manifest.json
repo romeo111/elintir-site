@@ -1,1 +1,1 @@
-{"generatedUtc":"2026-12-11T23:30:19.407133Z","anchorDate":"2026-12-12","firstDate":"2026-12-05","lastDate":"2026-12-19","historicalSource":"daily public GP snapshots","forecastSource":"2026-12-11T23:30:19.407147Z","sampleIntervalSeconds":60}
+{"generatedUtc":"2026-12-12T10:30:14.350034Z","anchorDate":"2026-12-12","firstDate":"2026-12-05","lastDate":"2026-12-19","historicalSource":"daily public GP snapshots","forecastSource":"2026-12-12T10:30:14.350048Z","sampleIntervalSeconds":60,"alertsStatus":"retained","trackedObjects":52,"decayedObjects":[],"excludedObjects":[101574]}
