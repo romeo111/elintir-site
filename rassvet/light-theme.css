@@ -219,3 +219,37 @@ footer { background: #fff; border-top-color: var(--line); color: var(--muted); }
 @media (max-width: 360px) {
   .sky-card summary span, .research-card summary span { display: none; }
 }
+
+/* --- 2026-12-12: status chips, readable lists, disclosure arrows, scene gesture hint --- */
+.status-chips { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.sat-row { grid-template-columns: minmax(118px, 1.5fr) repeat(3, minmax(48px, .6fr)); }
+.pass-row { grid-template-columns: minmax(118px, 1.5fr) minmax(92px, 1fr) minmax(48px, .55fr) minmax(48px, .5fr); }
+.sat-row span:first-child, .pass-row span:first-child { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pass-row.past { opacity: .55; }
+.pass-row.now { background: #f1f6ed; border-color: var(--brand-green); }
+.pass-row.now span:last-child { color: var(--brand-green-deep); font-weight: 700; }
+.sky-card summary, .method summary { display: flex; align-items: center; gap: .75rem; }
+.sky-card summary span, .research-card summary span { float: none; margin: 0 0 0 auto; }
+.sky-card summary::after, .method summary::after {
+  content: ""; float: none; flex: none; width: .5rem; height: .5rem; margin: -.2rem .2rem 0 auto;
+  border-right: 2px solid var(--brand-green); border-bottom: 2px solid var(--brand-green);
+  transform: rotate(45deg); transition: transform .15s ease;
+}
+.sky-card summary:has(span)::after, .method summary:has(span)::after { margin-left: 0; }
+.sky-card[open] summary::after, .method[open] summary::after { content: ""; transform: rotate(-135deg); margin-top: .25rem; }
+.terrain-viewport canvas { touch-action: pan-y; }
+.scene-hint {
+  position: absolute; z-index: 6; left: 50%; top: 1rem; transform: translateX(-50%);
+  padding: .45rem .8rem; border-radius: 999px; background: #0b2636e6; color: #e5f7f5;
+  font-size: .78rem; font-weight: 600; white-space: nowrap; pointer-events: none;
+  opacity: 0; transition: opacity .2s ease;
+}
+.scene-hint.show { opacity: 1; }
+.quality-chip[hidden] { display: none; }
+@media (max-width: 520px) {
+  .status-chips { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .scene-topline { flex-wrap: wrap; }
+  /* On a phone the name gets its own line instead of being cut to "Рассвет (2024-…". */
+  .sat-row, .pass-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: .2rem; }
+  .sat-row span:first-child, .pass-row span:first-child { grid-column: 1 / -1; }
+}

@@ -20,6 +20,13 @@
   const cache = new Map();
   let alerts=null, boundaries=null, day=null, observer=null, minute=585, threshold=10, selectedSat=null, placeName="Київ", playing=false, timer=null, passes=[], queryVersion=0, dateTimer=null, coordinateTimer=null;
 
+  // Older data files carry only the catalogue name; the updater adds a readable label.
+  const satLabel=sat=>sat.label||sat.name||`№ ${sat.id}`;
+  const satCount=n=>`${n} ${plural(n,"супутник","супутники","супутників")}`;
+  function kyivNow(){
+    const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:KYIV,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+    return {date:`${parts.year}-${parts.month}-${parts.day}`,time:`${parts.hour==="24"?"00":parts.hour}:${parts.minute}`};
+  }
   function dateAt(offset){
     const value=new Date(Date.parse(FIRST+"T00:00:00Z")+offset*86400000);
     return value.toISOString().slice(0,10);
@@ -177,7 +184,7 @@
       const [x,y]=skyPosition(row.pos);
       const mark=svgEl("circle",{cx:x.toFixed(1),cy:y.toFixed(1),r:row.sat.id===selectedSat?9:7,
         class:`sat-dot${row.sat.id===selectedSat?" selected":""}`,tabindex:"0",role:"button",
-        "aria-label":`Супутник ${row.sat.id}, піднесення ${row.pos.el.toFixed(1)} градуса, азимут ${row.pos.az.toFixed(1)} градуса`});
+        "aria-label":`${satLabel(row.sat)}, піднесення ${row.pos.el.toFixed(1)} градуса, азимут ${row.pos.az.toFixed(1)} градуса`});
       const choose=()=>{selectedSat=row.sat.id;render();};
       mark.addEventListener("click",choose);
       mark.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();choose();}});
@@ -190,9 +197,10 @@
     if(!visible.length){const p=document.createElement("p");p.className="sat-empty";p.textContent="За цим GP-знімком супутників над горизонтом немає.";list.appendChild(p);return;}
     for(const row of visible.slice(0,18)){
       const b=document.createElement("button");b.type="button";b.className=`sat-row${row.sat.id===selectedSat?" selected":""}`;
-      for(const value of [`№ ${row.sat.id}`,`${row.pos.el.toFixed(1)}° вис.`,`${row.pos.az.toFixed(0)}° аз.`,`${Math.round(row.pos.range)} км`]){
+      for(const value of [satLabel(row.sat),`${row.pos.el.toFixed(1)}° вис.`,`${row.pos.az.toFixed(0)}° аз.`,`${Math.round(row.pos.range)} км`]){
         const span=document.createElement("span");span.textContent=value;b.appendChild(span);
       }
+      b.title=`NORAD ${row.sat.id}${row.sat.launchLabel?` · ${row.sat.launchLabel}`:""}`;
       b.addEventListener("click",()=>{selectedSat=row.sat.id;render();});list.appendChild(b);
     }
   }
@@ -203,15 +211,17 @@
       const da=minute<a.rise?a.rise-minute:minute>a.end?minute-a.end:0;
       const db=minute<b.rise?b.rise-minute:minute>b.end?minute-b.end:0;
       return da-db||Math.abs(a.peak-minute)-Math.abs(b.peak-minute)||a.sat.id-b.sat.id;
-    }).slice(0,6);
+    }).slice(0,6).sort((a,b)=>a.rise-b.rise||a.sat.id-b.sat.id);
     if(!nearest.length){const p=document.createElement("p");p.className="sat-empty";p.textContent="За цю добу проходів вище порога немає.";list.appendChild(p);return;}
     for(const pass of nearest){
-      const row=document.createElement("button");row.className="pass-row";row.type="button";
+      // The six closest passes in time, listed in time order and marked past / now / ahead.
+      const state=pass.end<minute?"past":pass.rise<=minute?"now":"ahead";
+      const row=document.createElement("button");row.className=`pass-row ${state}`;row.type="button";
       const clock=index=>fmtClock.format(new Date(day.startMs+index*day.stepSeconds*1000));
-      for(const value of [`№ ${pass.sat.id}`,clock(pass.rise),`${pass.maxEl.toFixed(0)}° пік`,clock(pass.end)]){
+      for(const value of [satLabel(pass.sat),`${clock(pass.rise)}–${clock(pass.end)}`,`${pass.maxEl.toFixed(0)}° пік`,state==="past"?"минув":state==="now"?"зараз":"буде"]){
         const span=document.createElement("span");span.textContent=value;row.appendChild(span);
       }
-      row.title=`Прохід ${clock(pass.rise)}–${clock(pass.end)}. Натисніть для переходу до піка.`;
+      row.title=`NORAD ${pass.sat.id} · прохід ${clock(pass.rise)}–${clock(pass.end)}. Натисніть для переходу до піка.`;
       row.addEventListener("click",()=>{stop();minute=pass.peak;selectedSat=pass.sat.id;render();});
       list.appendChild(row);
     }
@@ -255,11 +265,18 @@
     const status=day.modelStatus;
     $("quality").textContent=status==="forecast"?`Прогноз · GP до ${maxAge.toFixed(0)} год`:status==="historical"?`Архів GP · до ${maxAge.toFixed(0)} год`:`Поточний GP · до ${maxAge.toFixed(0)} год`;
     $("quality").classList.toggle("old",status==="forecast"||maxAge>24);
-    const source=status==="historical"?"архів CelesTrak":`GP-знімок ${dataManifest.forecastSource}`;
-    $("provenance").textContent=`${source} · ${day.satellites.length} об'єктів · ${status==="forecast"?"орієнтовне положення; точність з часом погіршується":"розрахунок положення за орбітальними елементами"}`;
+    const fetchedGp=Date.parse(dataManifest.forecastSource);
+    const source=status==="historical"?"архів CelesTrak":`дані CelesTrak від ${Number.isFinite(fetchedGp)?fmtDateTime.format(new Date(fetchedGp)):dataManifest.forecastSource}`;
+    $("provenance").textContent=`${source} · ${satCount(day.satellites.length)} · ${status==="forecast"?"орієнтовне положення; точність з часом погіршується":"розрахунок положення за орбітальними елементами"}`;
     const region=alerts.regions.find(r=>r.uid===$("region").value);
     const sourceLabel=!region?null:region.uid==="31"?"kyiv_city":region.oblast==="Київська область"?"kyiv_oblast":"lviv_oblast";
     const fetched=Date.parse(alerts.sources.find(s=>s.label===sourceLabel)?.fetchedUtc||0);
+    // A snapshot that ends before the selected day says so up top, not only in the alert card.
+    const newestAlerts=Math.max(0,...alerts.sources.map(s=>Date.parse(s.fetchedUtc)||0));
+    // Future days are never covered, so "stale" means older than a day AND short of the selected day.
+    const alertsStale=newestAlerts<Math.min(day.endMs,Date.now()-86400000);
+    $("alerts-chip").hidden=!alertsStale;
+    if(alertsStale)$("alerts-chip").textContent=newestAlerts?`Тривоги: знімок до ${fmtShortDate.format(new Date(newestAlerts))}`:"Тривоги: немає даних";
     const current=dayAlerts().filter(a=>Date.parse(a.startedAt)<=timeMs&&(a.finishedAt?Date.parse(a.finishedAt):fetched)>timeMs);
     if(!region){$("alert-short").textContent="Немає даних";$("alert-detail").textContent="район поза завантаженою історією";}
     else if(timeMs>fetched){$("alert-short").textContent="Ще не оновлено";$("alert-detail").textContent=`знімок тривог до ${fmtDateTime.format(new Date(fetched))}`;}
@@ -275,8 +292,8 @@
     }else{$("alert-explanation").textContent="";}
     $("alert-explanation").hidden=!$("alert-explanation").textContent;
     $("visible-count").textContent=`${visible.length} із ${day.satellites.length}`;
-    const groups=[...new Set(day.satellites.map(s=>s.group||"RASSVET"))];
-    $("scene-live-label").textContent=`${groups.length===1?groups[0]:groups.length+" групи"} · ${day.satellites.length} GP`;
+    const launches=new Set(day.satellites.map(s=>s.launch).filter(Boolean)).size;
+    $("scene-live-label").textContent=launches?`${satCount(day.satellites.length)} · ${launches} ${plural(launches,"запуск","запуски","запусків")}`:`RASSVET · ${day.satellites.length} GP`;
     $("scrub").value=String(minute);
     const parts=Object.fromEntries(clockParts.formatToParts(new Date(timeMs)).map(x=>[x.type,x.value]));
     $("time").value=`${parts.hour}:${parts.minute}`;
@@ -285,7 +302,7 @@
     window.RassvetScene?.update({visible,minute,day,selectedSat,threshold,look});
     const selected=visible.find(row=>row.sat.id===selectedSat);
     $("sat-detail").textContent=selected?
-      `№ ${selected.sat.id} · ${selected.sat.name} · азимут ${selected.pos.az.toFixed(1)}° · піднесення ${selected.pos.el.toFixed(1)}° · відстань ${Math.round(selected.pos.range)} км · GP ${fmtDateTime.format(new Date(selected.sat.epoch))}`:
+      `${satLabel(selected.sat)}${selected.sat.launchLabel&&!satLabel(selected.sat).startsWith("Дослідний")?` (${selected.sat.launchLabel})`:""} · NORAD ${selected.sat.id} · азимут ${selected.pos.az.toFixed(1)}° · піднесення ${selected.pos.el.toFixed(1)}° · відстань ${Math.round(selected.pos.range)} км · GP ${fmtDateTime.format(new Date(selected.sat.epoch))}`:
       "Оберіть супутник на схемі або у списку.";
   }
 
@@ -320,7 +337,12 @@
       dataManifest=await manifestResponse.json();
       FIRST=dataManifest.firstDate;LAST=dataManifest.lastDate;
       showDataWindow();
-      $("date-scrub").value=String(Math.round((Date.parse(dataManifest.anchorDate)-Date.parse(FIRST))/86400000));
+      // Open on the current Kyiv date and time; the hidden field's 09:45 is only a fallback
+      // for a day outside the data window. Before this the first screen said "09:45" all day.
+      const opening=kyivNow();
+      const openDate=opening.date>=FIRST&&opening.date<=LAST?opening.date:dataManifest.anchorDate;
+      if(openDate===opening.date)$("time").value=opening.time;
+      $("date-scrub").value=String(Math.round((Date.parse(openDate)-Date.parse(FIRST))/86400000));
       syncDate();
       const [alertsResponse,boundaryResponse]=await Promise.all([fetch("data/alerts.json",{cache:"no-store"}),fetch("data/alert-boundaries.geojson")]);
       if(!alertsResponse.ok)throw Error("Немає файлу історії тривог");
@@ -373,12 +395,10 @@
       $("next").addEventListener("click",()=>{stop();minute+=10;render();});
       $("now").addEventListener("click",()=>{
         stop();clearTimeout(dateTimer);
-        const current=new Date();
-        const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:KYIV,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(current).map(x=>[x.type,x.value]));
-        const today=`${parts.year}-${parts.month}-${parts.day}`;
-        if(today<FIRST||today>LAST){error("Для поточної дати дані ще не завантажено.");return;}
-        $("date-scrub").value=String(Math.round((Date.parse(today)-Date.parse(FIRST))/86400000));
-        syncDate();$("time").value=`${parts.hour}:${parts.minute}`;applyQuery();
+        const now=kyivNow();
+        if(now.date<FIRST||now.date>LAST){error("Для поточної дати дані ще не завантажено.");return;}
+        $("date-scrub").value=String(Math.round((Date.parse(now.date)-Date.parse(FIRST))/86400000));
+        syncDate();$("time").value=now.time;applyQuery();
       });
       $("play").addEventListener("click",()=>{
         if(!day)return;
