@@ -53,7 +53,37 @@
   controls.maxDistance = 30;
   controls.minPolarAngle = .12;
   controls.maxPolarAngle = Math.PI * .49;
+  // Two fingers rotate and zoom; one finger is left to the page (see the gesture guard below).
+  controls.touches = { ONE: T.TOUCH.ROTATE, TWO: T.TOUCH.DOLLY_ROTATE };
   controls.update();
+
+  // The scene used to swallow every wheel turn and one-finger swipe, so a visitor scrolling down
+  // the page got stuck zooming or spinning the relief instead. Now plain wheel and one-finger
+  // swipes scroll the page; Ctrl/⌘ + wheel (and a trackpad pinch) or two fingers drive the scene.
+  // Capture listeners on the parent run before OrbitControls' own listeners on the canvas.
+  const hint = document.createElement("div");
+  hint.className = "scene-hint";
+  hint.setAttribute("aria-hidden", "true");
+  viewport.appendChild(hint);
+  let hintTimer = null;
+  function showHint(text) {
+    hint.textContent = text;
+    hint.classList.add("show");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove("show"), 1400);
+  }
+  viewport.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey) return;
+    event.stopPropagation();
+    showHint("Наближення: Ctrl + коліщатко");
+  }, { capture: true, passive: true });
+  for (const type of ["touchstart", "touchmove"]) {
+    viewport.addEventListener(type, event => {
+      if (event.touches.length >= 2) return;
+      event.stopPropagation();
+      if (type === "touchstart") showHint("Обертання й наближення: двома пальцями");
+    }, { capture: true, passive: true });
+  }
   function syncZoomLabel() {
     if (!zoomSlider || !zoomValue) return;
     const distance = camera.position.distanceTo(controls.target);

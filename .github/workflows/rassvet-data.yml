@@ -25,6 +25,8 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/rassvet-requirements.txt
       - run: python -m pip install -r scripts/rassvet-requirements.txt
+      - name: Check the updater offline
+        run: python scripts/check_update_rassvet.py
       - name: Fetch, validate and build static data
         env:
           ALERTS_API_TOKEN: ${{ secrets.ALERTS_API_TOKEN }}

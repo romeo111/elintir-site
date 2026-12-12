@@ -41,6 +41,15 @@ IDS = {
     *range(101558, 101575),
 }
 LAUNCHES = ("2023-091", "2024-092", "2026-061", "2026-165", "2026-275")
+# What the page calls each launch. The rideshare prototypes were never named in the catalogue
+# ("OBJECT E"), so their label comes from here instead of from OBJECT_NAME.
+LAUNCH_LABELS = {
+    "2023-091": "дослідний, 2023",
+    "2024-092": "дослідний, 2024",
+    "2026-061": "пакет 1",
+    "2026-165": "пакет 2",
+    "2026-275": "пакет 3",
+}
 NON_SATELLITE = re.compile(r"\b(R/B|DEB)\b")
 ALERT_SOURCES = (("kyiv_city", 31), ("kyiv_oblast", 14), ("lviv_oblast", 27))
 TS = load.timescale(builtin=True)
@@ -151,9 +160,16 @@ def write_day(target, records, anchor, output):
             raise RuntimeError(f"Orbit encoding overflow for {sat_id}")
         blob.extend(quantized[:, 0].astype("<i4").tobytes())
         blob.extend(delta.T.astype("<i2").tobytes())
+        name = record.get("OBJECT_NAME") or f"OBJECT {sat_id}"
+        launch = (record.get("OBJECT_ID") or "")[:8]
         satellites.append({
             "id": sat_id,
-            "name": record.get("OBJECT_NAME") or f"OBJECT {sat_id}",
+            "name": name,
+            # "OBJECT J" of 2024-092 becomes "Дослідний 2024-J": short enough for a phone row.
+            "label": (f"Дослідний 20{launch[2:4]}-{(record.get('OBJECT_ID') or '')[8:]}"
+                      if name.startswith("OBJECT") else name),
+            "launch": launch,
+            "launchLabel": LAUNCH_LABELS.get(launch, launch),
             "epoch": iso(parse_epoch(record)),
             "source": "CelesTrak GP",
             "ageHoursAtNoon": round(abs((parse_epoch(record) - noon).total_seconds()) / 3600, 1),
@@ -166,6 +182,52 @@ def write_day(target, records, anchor, output):
         "maxElementAgeHoursAtNoon": max(s["ageHoursAtNoon"] for s in satellites),
     }
     write_json(output / f"{target.isoformat()}.json", payload)
+
+
+MAX_ALERT_ROWS_PER_SOURCE = 5000
+
+
+def _parse_utc(value, field):
+    if not isinstance(value, str) or len(value) > 40:
+        raise ValueError(f"{field}: not a timestamp")
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
+
+
+def check_alert_row(row, now):
+    """Refuse a row whose shape could not come from a sane feed.
+
+    The page shows these fields as text and nothing here is executed, so the risk of a
+    compromised feed is fabricated or garbage alerts on a public page, not code. A refused
+    row refuses the whole refresh: fetch_alerts() raises, main() keeps the previous snapshot
+    and the run leaves a ::warning::. Plausible fabricated rows still pass - this checks
+    structure, size and time, it cannot vouch for content.
+    """
+    if not isinstance(row, dict):
+        raise ValueError("row is not an object")
+    if not isinstance(row.get("id"), (int, str)) or len(str(row["id"])) > 40:
+        raise ValueError("id")
+    if not str(row.get("location_uid", "")).isdigit() or len(str(row["location_uid"])) > 10:
+        raise ValueError("location_uid")
+    for field in ("location_title", "location_oblast"):
+        value = row.get(field)
+        if value is not None and (not isinstance(value, str) or len(value) > 120):
+            raise ValueError(field)
+    if not row.get("location_title"):
+        raise ValueError("location_title is empty")
+    began = _parse_utc(row.get("started_at"), "started_at")
+    if began > now + timedelta(hours=1):
+        raise ValueError("started_at is in the future")
+    if row.get("finished_at") is not None and _parse_utc(row["finished_at"], "finished_at") < began:
+        raise ValueError("finished_at precedes started_at")
+    threats = row.get("threats") or []
+    if not isinstance(threats, list) or len(threats) > 20:
+        raise ValueError("threats")
+    history = row.get("alert_level_history") or []
+    if not isinstance(history, list) or len(history) > 50:
+        raise ValueError("alert_level_history")
+    for item in history:
+        _parse_utc(item.get("started_at"), "alert_level_history.started_at")
 
 
 def fetch_alerts(token, output, anchor):
@@ -187,6 +249,14 @@ def fetch_alerts(token, output, anchor):
             response = json.loads(body)
             rows = response["alerts"] if isinstance(response, dict) else response
             last_modified = headers.get("Last-Modified")
+        if not isinstance(rows, list) or len(rows) > MAX_ALERT_ROWS_PER_SOURCE:
+            raise RuntimeError(f"Alert feed for {label} is not a list of at most {MAX_ALERT_ROWS_PER_SOURCE} rows")
+        now = utcnow()
+        for row in rows:
+            try:
+                check_alert_row(row, now)
+            except (ValueError, TypeError, AttributeError) as exc:
+                raise RuntimeError(f"Alert feed for {label} has a malformed row ({exc}); keeping the prior snapshot")
         rows = [row for row in rows if not row.get("finished_at") or
                 datetime.fromisoformat(row["finished_at"].replace("Z", "+00:00")) >= start]
         fetched = iso(utcnow())
