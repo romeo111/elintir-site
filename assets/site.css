@@ -403,3 +403,9 @@ th { white-space: nowrap; }
 
 @media (max-width: 400px) { .pay strong { font-size: 20px; white-space: nowrap; } }
 @media (max-width: 359px) { .pay i { flex-basis: 67px; } .pay em { font-size: 10px; } .pay > span { padding-left: 8px; padding-right: 4px; } .pay strong { font-size: 17px; } .pay b { font-size: 14px; } .pay .thumb { flex-basis: 62px; width: 62px; } }
+
+.hero + #gives { padding-top: 0; background: none; }
+.hero + #gives .four { margin-top: 0; }
+
+.ways { display: flex; gap: 21px; margin: 8px 0 0; }
+.ways a { font-size: 17px; font-weight: 700; color: var(--green, #0f7f4f); text-underline-offset: 4px; }

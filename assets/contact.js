@@ -264,6 +264,15 @@
   function close() { if (back) { back.setAttribute("hidden", ""); } }
 
   document.addEventListener("click", function (e) {
+    var w = e.target.closest ? e.target.closest('a[href^="https://wa.me/"][data-topic]') : null;
+    if (w) {
+      w.href = w.href.split("?")[0] + "?text=" + encodeURIComponent(
+        (document.documentElement.lang === "en" ? "Hello! I am writing from elintir.com: " : "Добрий день! Пишу з elintir.com: ") + w.getAttribute("data-topic")
+      );
+    }
+  }, true);
+
+  document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
     if (!a) { return; }
     if (back && back.contains(a)) { return; }
