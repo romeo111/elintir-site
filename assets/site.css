@@ -409,3 +409,7 @@ th { white-space: nowrap; }
 
 .ways { display: flex; gap: 21px; margin: 8px 0 0; }
 .ways a { font-size: 17px; font-weight: 700; color: var(--green, #0f7f4f); text-underline-offset: 4px; }
+
+.qr { display: block; width: 144px; height: 144px; margin: 8px 0 0 -14px; }
+@media (max-width: 800px) { .qr-box { display: none; } }
+@media (min-width: 801px) { .contacts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
