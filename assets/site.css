@@ -356,3 +356,6 @@ th { white-space: nowrap; }
 .modes td { white-space: nowrap; }
 @media (max-width: 560px) { .modes th, .modes td { font-size: 13.5px; padding: 8px 8px 8px 0; width: auto; } .modes td { white-space: normal; } .modes thead th { font-size: 12px; } }
 @media (max-width: 359px) { .modes th, .modes td { font-size: 12px; padding-right: 5px; } .modes thead th { font-size: 10px; } }
+.onboard { margin: 34px 0 0; max-width: 760px; color: var(--muted); }
+.onboard b, .node .feat b { color: var(--ink); }
+.cams { font-family: var(--display); margin: 55px 0 21px; font-size: 21.5px; }

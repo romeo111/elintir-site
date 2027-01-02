@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/assets/site.css?v=77581f0cdd">
+    <link rel="stylesheet" href="/assets/site.css?v=3c3f2b3964">
     <link rel="canonical" href="https://elintir.com/s-link/">
     <meta property="og:title" content="Elintir s.Link: шифрований відеолінк для безпілотників">
     <meta property="og:description" content="Elintir s.Link: цифрове відео HD 720p з безпілотника на землю, повне шифрування, серійні SDR-плати.">
@@ -67,21 +67,11 @@
       </section>
       <section class="section wrap" id="wave">
         <h2 class="h2">Хвиля, перевірена в&nbsp;4G&nbsp;і&nbsp;5G</h2>
-        <p class="lead">s.Link передає на SC&#8209;FDMA. Так само телефон передає на вишку в мережах 4G і 5G.</p>
+        <p class="lead">s.Link працює на SC&#8209;FDMA. Це сучасна форма хвилі, на якій телефони передають дані в мережах 4G і 5G.</p>
         <div class="three">
           <div><h3>Більше від підсилювача</h3><p>Сигнал рівніший, ніж в OFDM, тож той самий підсилювач віддає більше потужності.</p></div>
           <div><h3>Тримає відбиття</h3><p>Сигнал, відбитий від будівель і рельєфу, приймач вирівнює.</p></div>
           <div><h3>Код LDPC</h3><p>Відновлює втрачені дані. Коди цього типу захищають дані в 5G.</p></div>
-        </div>
-      </section>
-      <section class="section wrap buy" id="ways">
-        <div class="buy-col">
-          <h3>Лише передача</h3>
-          <p>Борт тільки передає, земля тільки слухає й нічого не випромінює. Режим і частоту обираєте до вильоту.</p>
-        </div>
-        <div class="buy-col">
-          <h3>Із двостороннім радіолінком, у розробці</h3>
-          <p>Земля відповідатиме борту, як чує сигнал. Відео можна буде вмикати й налаштовувати з землі, а швидкість і місце у смузі лінк мінятиме сам.</p>
         </div>
       </section>
       <section class="section wrap" id="jam">
@@ -93,7 +83,7 @@
           <div><h3>Знижує швидкість</h3><p>Стійкіший режим тримає слабший сигнал. Картинка простіша, але вона є.</p></div>
           <div><h3>Міняє діапазон</h3><p>Глушать усю смугу? Перейдіть на іншу частоту, де працює ваша антена.</p></div>
         </div>
-        <p class="note">Зараз режим і частоту обираєте ви. У розробці: лінк міняє їх сам через двосторонній радіолінк і стрибає частотою на кожному кадрі.</p>
+        <p class="note">Режим і частоту зараз обираєте ви. Автоматична зміна й стрибки частоти в розробці.</p>
       </section>
       <section class="section wrap">
         <h2 class="h2">Як створили протокол</h2>
@@ -108,10 +98,18 @@
         <h2 class="h2">На яких платах працює</h2>
         <p class="lead">У ціну входять програма, прошивки для плат і налаштування частот під вашу задачу. Плати, камеру, комп'ютер, підсилювач і антени купуєте окремо.</p>
         <div class="chain">
-          <div class="node"><h3>Борт</h3><ul class="feat"><li>Камера</li><li>Бортовий комп'ютер стискає відео</li><li>Nano SDR (Zynq 7010) шифрує й передає</li><li>Підсилювач і антена</li></ul></div>
+          <div class="node"><h3>Борт</h3><ul class="feat"><li><b>Камера</b>: цифрова або аналогова</li><li><b>Radxa ZERO 3W</b>: забирає відео, шифрує його й готує пакети</li><li><b>Nano SDR</b> (Zynq 7010): передає сигнал</li><li><b>Підсилювач і антена</b> під вашу частоту</li></ul></div>
           <div class="air">s.Link<br>→</div>
-          <div class="node"><h3>Земля</h3><ul class="feat"><li>Антена</li><li>Pluto+ (Zynq 7020) приймає</li><li>Ноутбук розшифровує й показує відео</li><li>Програма Elintir Kraban</li></ul></div>
+          <div class="node"><h3>Земля</h3><ul class="feat"><li><b>Антена</b></li><li><b>Pluto+</b> (Zynq 7020): приймає й виправляє помилки</li><li><b>Ноутбук із Windows</b>: розшифровує відео</li><li><b>Elintir Kraban</b>: показує картинку</li></ul></div>
         </div>
+        <p class="onboard"><b>Radxa ZERO 3W</b> — бортовий комп'ютер на Linux, 65&nbsp;×&nbsp;30&nbsp;мм. Після ввімкнення сам завантажує нашу прошивку в Nano SDR, ноутбук на старті не потрібен.</p>
+        <h3 class="cams">Які камери підходять</h3>
+        <div class="three">
+          <div><h3>IP-камера</h3><p>Наприклад, OpenIPC на сенсорі IMX415. Сама стискає відео в H.265 і віддає його Radxa кабелем.</p></div>
+          <div><h3>Камера на шлейфі CSI</h3><p>Вмикається прямо в Radxa. Відео в H.265 стискає апаратний кодер на платі.</p></div>
+          <div><h3>Аналогова камера</h3><p>SDR-плата приймає відео з вашого аналогового передавача, а Kraban переводить його в цифру, шифрує й передає далі. До передавання через s.Link відео лишається відкритим.</p></div>
+        </div>
+        <p class="note">Аналогову камеру можна завести в Radxa й дротом, через USB-перетворювач. Такий варіант налаштуємо під ваш борт.</p>
       </section>
       <section class="section wrap" id="modes">
         <h2 class="h2">Режими</h2>
@@ -143,17 +141,12 @@
         <h2 class="h2">Активна MANET-мережа</h2>
         <p class="lead">Зараз s.Link з'єднує борт і землю. Далі цифрове відео йтиме через кілька вузлів: кожен передає його наступному, не розшифровуючи. Так можна обійти перешкоду, дістати далі й змінити маршрут, коли вузол зник.</p>
       </section>
-      <section class="section wrap">
-        <h2 class="h2">Замовити</h2>
-        <p class="lead">Скоро на Brave1 Market. А поки пишіть нам: підкажемо, яка плата підійде.</p>
-        <a class="btn" href="mailto:info@elintir.com" data-topic="Замовити s.Link">info@elintir.com</a>
-      </section>
     </main>
     <footer class="footer wrap">
       <span>© 2027 ТОВ «ЕЛІНТІР»</span>
       <a href="/rassvet/">Рассвет</a>
       <span>Інженерія SDR і FPGA</span>
     </footer>
-    <script src="/assets/contact.js?v=77581f0cdd" defer></script>
+    <script src="/assets/contact.js?v=3c3f2b3964" defer></script>
   </body>
 </html>
