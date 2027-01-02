@@ -1,30 +1,59 @@
 <!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Відстеження супутників «Рассвет»: розраховані прольоти над точкою та історія повітряних тривог.">
-  <title>Рассвет · відстеження супутників</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="light-theme.css?v=12">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
-  <script src="vendor_three-r128.min.js" defer></script>
-  <script src="vendor_orbitcontrols-r128.js" defer></script>
-  <script src="map-overlay.js" defer></script>
-  <script src="terrain3d.js?v=11" defer></script>
-  <script src="app.js?v=11" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="brand"><a class="brand-home" href="https://elintir.com/" aria-label="ELINTIR — головна сторінка"><svg class="brand-mark" viewBox="61.3 61 389.4 371.7" aria-hidden="true"><polygon points="256,75 75.3,206.3 144.3,418.7 367.7,418.7 436.7,206.3" fill="none" stroke="#0d0f0a" stroke-width="14" stroke-linejoin="round"/><path d="M204.5 192.5 V259.5 A51.5 51.5 0 0 0 307.5 259.5 V192.5 M256 179 V351" fill="none" stroke="#3e6b1f" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><g fill="#3e6b1f"><circle cx="256" cy="75" r="14"/><circle cx="75.3" cy="206.3" r="14"/><circle cx="144.3" cy="418.7" r="14"/><circle cx="367.7" cy="418.7" r="14"/><circle cx="436.7" cy="206.3" r="14"/></g></svg><span class="brand-text"><span class="brand-name">ELINTIR</span><span class="brand-slogan">ML/RF MAPPER</span></span></a><span class="brand-divider" aria-hidden="true"></span><span class="brand-product">Рассвет <small>орбітальна модель</small></span></div>
-    <div class="header-right"><span class="header-tag" id="header-range">завантаження…</span><a class="header-home-link" href="https://elintir.com/">На сайт ELINTIR</a></div>
-  </header>
-
-  <main>
-    <h1>Відстеження супутників «Рассвет»</h1>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Рассвет · відстеження супутників</title>
+    <meta name="description" content="Відстеження супутників «Рассвет»: розраховані прольоти над точкою та історія повітряних тривог.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/elintir-favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/assets/site.css?v=892ad059fd">
+    <link rel="stylesheet" href="/rassvet/styles.css">
+    <link rel="stylesheet" href="/rassvet/light-theme.css?v=12">
+    <link rel="stylesheet" href="/rassvet/site-match.css?v=892ad059fd">
+    <script src="/rassvet/vendor_three-r128.min.js" defer></script>
+    <script src="/rassvet/vendor_orbitcontrols-r128.js" defer></script>
+    <script src="/rassvet/map-overlay.js" defer></script>
+    <script src="/rassvet/terrain3d.js?v=11" defer></script>
+    <script src="/rassvet/app.js?v=11" defer></script>
+    <link rel="alternate" hreflang="uk" href="https://elintir.com/rassvet/">
+    <link rel="alternate" hreflang="en" href="https://elintir.com/en/rassvet/">
+    <link rel="canonical" href="https://elintir.com/rassvet/">
+    <meta property="og:title" content="Рассвет · відстеження супутників">
+    <meta property="og:description" content="Відстеження супутників «Рассвет»: розраховані прольоти над точкою та історія повітряних тривог.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://elintir.com/rassvet/">
+    <meta property="og:image" content="https://elintir.com/assets/shots/kraban-pc.jpg">
+  </head>
+  <body class="rs">
+    <header class="wrap">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/branding/elintir-logo-mark-mono.svg" alt="">
+          <span class="brand-text">
+            <span class="brand-name">ELINTIR</span>
+          </span>
+        </a>
+        <p class="slogan">SDR-системи<br>розвідки та зв'язку</p>
+        <nav aria-label="Основна навігація">
+          <a href="/kraban/">Kraban</a>
+          <a href="/s-link/">Зв'язок</a>
+          <a href="/rassvet/" aria-current="page">Рассвет</a>
+          <a href="/prices/">Ціни</a>
+          <a href="/company/">Компанія</a>
+          <a href="/#contacts">Замовити</a>
+          <a class="lang" href="/en/rassvet/" hreflang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>EN</a>
+        </nav>
+      </div>
+    </header>
+  <main class="wrap rassvet">
+    <section class="hero">
+      <h1>Відстеження супутників «Рассвет»</h1>
+      <p class="sub" id="header-range">завантаження…</p>
+    </section>
     <div class="workspace">
       <aside class="controls card" aria-label="Пошук за координатами та датою">
         <h2>Пошук</h2>
@@ -54,7 +83,6 @@
         <input id="date" type="hidden">
         <input id="time" type="hidden" value="09:45">
       </aside>
-
       <div class="results">
         <section class="scene-card card" aria-label="Положення супутників та зіставлення з тривогами">
           <div class="scene-topline">
@@ -115,7 +143,6 @@
             <p id="alert-explanation" class="alert-explanation" aria-live="polite"></p>
           </div>
         </section>
-
         <section class="details-grid">
           <article class="list-card card">
             <div class="card-heading"><h2>Над горизонтом у вибраний час</h2><span id="visible-count"></span></div>
@@ -127,7 +154,6 @@
             <div id="pass-list" class="pass-list"></div>
           </article>
         </section>
-
         <details class="sky-card card">
           <summary>2D-схема неба <span>зеніт у центрі</span></summary>
           <svg id="skyplot" viewBox="0 0 440 440" role="img" aria-label="Небосхил над обраною точкою">
@@ -143,7 +169,6 @@
         </details>
       </div>
     </div>
-
     <details class="method card">
       <summary>Джерела та обмеження даних</summary>
       <div>
@@ -157,16 +182,21 @@
       <div>
         <p>Дані орбіт і тривог доступні як файли з цього сайту без ключа. Позиції супутників розраховані щохвилини; це прогноз положення, не підтвердження радіосигналу.</p>
         <div class="research-links">
-          <a href="data/manifest.json" target="_blank" rel="noopener">Вікно й час оновлення · JSON</a>
-          <a id="daily-json" href="data/2026-11-23.json" target="_blank" rel="noopener">Орбіти за вибрану дату · JSON</a>
-          <a href="data/latest-gp.json" target="_blank" rel="noopener">Останній GP · JSON</a>
-          <a href="data/README.md" target="_blank" rel="noopener">Формат даних і приклад декодування</a>
+          <a href="/rassvet/data/manifest.json" target="_blank" rel="noopener">Вікно й час оновлення · JSON</a>
+          <a id="daily-json" href="/rassvet/data/2026-11-23.json" target="_blank" rel="noopener">Орбіти за вибрану дату · JSON</a>
+          <a href="/rassvet/data/latest-gp.json" target="_blank" rel="noopener">Останній GP · JSON</a>
+          <a href="/rassvet/data/README.md" target="_blank" rel="noopener">Формат даних і приклад декодування</a>
         </div>
         <button id="export-passes" class="research-export" type="button">Завантажити CSV проходів для цієї точки</button>
         <p>CSV містить час UTC, NORAD ID, початок і кінець проходу, кут, азимут і відстань у піку, поріг видимості та вік GP.</p>
       </div>
     </details>
+    <p class="note">Дослідницька візуалізація. Не використовуйте її як оповіщення про небезпеку.</p>
   </main>
-  <footer>Рассвет · дослідницька візуалізація. Не використовуйте її як оповіщення про небезпеку.</footer>
-</body>
+    <footer class="footer wrap">
+      <span>© 2027 ТОВ «ЕЛІНТІР»</span>
+      <span>Інженерія SDR і FPGA</span>
+    </footer>
+    <script src="/assets/contact.js?v=892ad059fd" defer></script>
+  </body>
 </html>

@@ -10,7 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/assets/site.css?v=3c3f2b3964">
+    <link rel="stylesheet" href="/assets/site.css?v=892ad059fd">
+    <link rel="alternate" hreflang="uk" href="https://elintir.com/s-link/">
+    <link rel="alternate" hreflang="en" href="https://elintir.com/en/s-link/">
     <link rel="canonical" href="https://elintir.com/s-link/">
     <meta property="og:title" content="Elintir s.Link: шифрований відеолінк для безпілотників">
     <meta property="og:description" content="Elintir s.Link: цифрове відео HD 720p з безпілотника на землю, повне шифрування, серійні SDR-плати.">
@@ -31,10 +33,11 @@
         <nav aria-label="Основна навігація">
           <a href="/kraban/">Kraban</a>
           <a href="/s-link/" aria-current="page">Зв'язок</a>
+          <a href="/rassvet/">Рассвет</a>
           <a href="/prices/">Ціни</a>
           <a href="/company/">Компанія</a>
           <a href="/#contacts">Замовити</a>
-          <a class="lang" href="/en/" hreflang="en">EN</a>
+          <a class="lang" href="/en/s-link/" hreflang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>EN</a>
         </nav>
       </div>
     </header>
@@ -48,61 +51,30 @@
           Аналогове відео з дрона побачить кожен, у кого є приймач. s.Link передає картинку цифрою
           й шифрує її ще на борту.
         </p>
-        <div class="hero-cta">
-          <a class="btn" href="mailto:info@elintir.com" data-topic="Замовити s.Link">Замовити</a>
-          <a class="btn-ghost" href="/prices/">від 2000&nbsp;грн за лінк, партія від 30&nbsp;шт</a>
-        </div>
           </div>
           <img class="drone" src="/assets/photos/drone.jpg" width="900" height="600" alt="Квадрокоптер">
         </div>
       </section>
       <section class="section wrap" id="gives">
-        <h2 class="h2">Для чого й для кого</h2>
-        <p class="lead">Потрібен був недорогий, надійний і дальній зв'язок: із шифрованим цифровим відео й можливістю ретрансляції. Для екіпажів, які ховають своє відео від чужих приймачів, і для виробників дронів.</p>
+        <h2 class="h2">Що вміє s.Link</h2>
+        <p class="lead">Протокол написали з нуля під відео з дрона разом із найсучаснішими LLM&#8209;моделями: змоделювали різні модуляції в різних умовах, а найкращі перевірили в ефірі.</p>
         <div class="four">
-          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Замок"><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="32" width="44" height="34" rx="6"/><path d="M19 32V21a13 13 0 0 1 26 0v11M32 45v8"/></g></svg><h3>Повне шифрування</h3><p>Ключ 256&nbsp;біт. Без нього чужий приймач картинку не відкриє.</p></div>
-          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Смуга частот із вільним місцем"><g fill="#d4d4d4"><rect y="22" width="24" height="46" rx="3"/><rect x="32" y="34" width="24" height="34" rx="3"/><rect x="108" y="14" width="24" height="54" rx="3"/><rect x="140" y="30" width="24" height="38" rx="3"/></g><rect x="68" y="6" width="28" height="62" rx="4" fill="#0f7f4f"/></svg><h3>Будь-яка частота плати</h3><p>Лінк не прив'язаний до каналів. Працюйте там, де вільно, у межах 325–6000&nbsp;МГц.</p></div>
-          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Шкала від дальності до якості"><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38h180"/><path d="M20 26 8 38l12 12M176 26l12 12-12 12"/></g><circle cx="74" cy="38" r="10" fill="#0f7f4f"/></svg><h3>Далі або чіткіше</h3><p>Шість режимів: від найстійкішого до найшвидшого.</p></div>
-        </div>
-      </section>
-      <section class="section wrap" id="wave">
-        <h2 class="h2">Хвиля, перевірена в&nbsp;4G&nbsp;і&nbsp;5G</h2>
-        <p class="lead">s.Link працює на SC&#8209;FDMA. Це сучасна форма хвилі, на якій телефони передають дані в мережах 4G і 5G.</p>
-        <div class="three">
-          <div><h3>Більше від підсилювача</h3><p>Піки сигналу нижчі, ніж в OFDM, тож підсилювач не треба притискати. Той самий підсилювач віддає в антену більше потужності, а це запас на дальність.</p></div>
-          <div><h3>Тримає відбиття</h3><p>Від будівель і рельєфу сигнал приходить кількома шляхами й спотворюється. Приймач міряє ці спотворення на кожному кадрі й виправляє їх.</p></div>
-          <div><h3>Код LDPC</h3><p>Половина переданих бітів захисні. За ними приймач відновлює дані, які зіпсували шум чи завада. Коди цього типу працюють і в мережах 5G.</p></div>
-        </div>
-      </section>
-      <section class="section wrap" id="jam">
-        <h2 class="h2">Коли вас глушать</h2>
-        <p class="lead">Зв'язку, який неможливо заглушити, не існує. Але s.Link має чим відповісти.</p>
-        <div class="four">
-          <div><h3>Терпить вузьку заваду</h3><p>Завада псує лише частину сигналу. Втрачене відновлює код LDPC.</p></div>
-          <div><h3>Відходить убік</h3><p>Сигнал переїжджає на чисте місце у смузі. Перевірено в ефірі.</p></div>
-          <div><h3>Знижує швидкість</h3><p>Стійкіший режим тримає слабший сигнал. Картинка простіша, але вона є.</p></div>
-          <div><h3>Міняє діапазон</h3><p>Глушать усю смугу? Перейдіть на іншу частоту, де працює ваша антена.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Замок"><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="32" width="44" height="34" rx="6"/><path d="M19 32V21a13 13 0 0 1 26 0v11M32 45v8"/></g></svg><h3>Повне шифрування</h3><p>Ключ 256&nbsp;біт. Відео шифрується ще на борту, і без ключа чужий приймач його не відкриє.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Рівна хвиля"><path d="M8 12h180M8 64h180" stroke="#d4d4d4" stroke-width="3" stroke-linecap="round"/><polyline points="8.0,38.0 11.0,31.2 14.0,25.1 17.0,20.2 20.0,17.1 23.0,16.0 26.0,17.1 29.0,20.2 32.0,25.1 35.0,31.2 38.0,38.0 41.0,44.8 44.0,50.9 47.0,55.8 50.0,58.9 53.0,60.0 56.0,58.9 59.0,55.8 62.0,50.9 65.0,44.8 68.0,38.0 71.0,31.2 74.0,25.1 77.0,20.2 80.0,17.1 83.0,16.0 86.0,17.1 89.0,20.2 92.0,25.1 95.0,31.2 98.0,38.0 101.0,44.8 104.0,50.9 107.0,55.8 110.0,58.9 113.0,60.0 116.0,58.9 119.0,55.8 122.0,50.9 125.0,44.8 128.0,38.0 131.0,31.2 134.0,25.1 137.0,20.2 140.0,17.1 143.0,16.0 146.0,17.1 149.0,20.2 152.0,25.1 155.0,31.2 158.0,38.0 161.0,44.8 164.0,50.9 167.0,55.8 170.0,58.9 173.0,60.0 176.0,58.9 179.0,55.8 182.0,50.9 185.0,44.8 188.0,38.0" fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Хвиля з 4G і 5G</h3><p>SC&#8209;FDMA. Піки сигналу нижчі, ніж в OFDM, тож той самий підсилювач віддає більше потужності.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Сигнал, відбитий від будівлі"><rect x="86" y="4" width="26" height="22" rx="3" fill="#d4d4d4"/><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 58h164"/><path d="M16 58 99 28l81 30"/></g><circle cx="16" cy="58" r="7" fill="#0f7f4f"/><circle cx="180" cy="58" r="7" fill="#0f7f4f"/></svg><h3>Тримає відбиття</h3><p>Від будівель сигнал приходить кількома шляхами. Приймач міряє спотворення на кожному кадрі й виправляє їх.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Відновлені пакети"><rect x="4" y="22" width="24" height="30" rx="3" fill="#0f7f4f"/><rect x="36" y="22" width="24" height="30" rx="3" fill="#0f7f4f"/><rect x="68" y="22" width="24" height="30" rx="3" fill="none" stroke="#0f7f4f" stroke-width="3" stroke-dasharray="5 4"/><rect x="100" y="22" width="24" height="30" rx="3" fill="none" stroke="#0f7f4f" stroke-width="3" stroke-dasharray="5 4"/><rect x="132" y="22" width="24" height="30" rx="3" fill="#0f7f4f"/><rect x="164" y="22" width="24" height="30" rx="3" fill="#0f7f4f"/></svg><h3>Терпить заваду</h3><p>Половина переданих бітів захисні, код LDPC. За ними приймач відновлює те, що зіпсувала вузька завада.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Смуга частот із вільним місцем"><g fill="#d4d4d4"><rect y="22" width="24" height="46" rx="3"/><rect x="32" y="34" width="24" height="34" rx="3"/><rect x="108" y="14" width="24" height="54" rx="3"/><rect x="140" y="30" width="24" height="38" rx="3"/></g><rect x="68" y="6" width="28" height="62" rx="4" fill="#0f7f4f"/></svg><h3>Міняє частоту</h3><p>Глушать одну смугу? Переходьте на іншу, де працює ваша антена, у межах 325–6000&nbsp;МГц.</p></div>
+          <div><svg class="info" viewBox="0 0 196 72" role="img" aria-label="Шкала від дальності до якості"><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38h180"/><path d="M20 26 8 38l12 12M176 26l12 12-12 12"/></g><circle cx="74" cy="38" r="10" fill="#0f7f4f"/></svg><h3>Далі або чіткіше</h3><p>Шість режимів. Стійкіший тримає слабший сигнал: картинка простіша, але вона є.</p></div>
         </div>
         <p class="note">Режим і частоту зараз обираєте ви. Автоматична зміна й стрибки частоти в розробці.</p>
       </section>
       <section class="section wrap">
-        <h2 class="h2">Як створили протокол</h2>
-        <p class="lead">З нуля, під відео з дрона, а не з переробленого Wi&#8209;Fi чи комерційного модема. Розробляли разом із найсучаснішими LLM&#8209;моделями: вони писали код і моделі каналу, а рішення приймали за результатами вимірів.</p>
-        <div class="three">
-          <div><h3>Симуляція</h3><p>Детально змоделювали різні модуляції, смуги й коди в різних умовах: слабкий сигнал, відбиття, завади. До плат дійшли лише найкращі варіанти.</p></div>
-          <div><h3>FPGA</h3><p>Передавач і приймач написали під мікросхеми Zynq 7010 і 7020. Сигнал обробляє сама плата, тому потужний комп'ютер на борту не потрібен.</p></div>
-          <div><h3>Ефір</h3><p>Кожен із шести режимів перевірили передачею між двома платами й порівняли з розрахунком. Лишили тільки ті, що дають виграш.</p></div>
-        </div>
-      </section>
-      <section class="section wrap">
         <h2 class="h2">На яких платах працює</h2>
-        <p class="lead">У ціну входять програма, прошивки для плат і налаштування частот під вашу задачу. Плати, камеру, комп'ютер, підсилювач і антени купуєте окремо.</p>
         <div class="chain">
-          <div class="node"><h3>Борт</h3><ul class="feat"><li><b>Камера</b>: цифрова або аналогова</li><li><b>Radxa ZERO 3W</b>: забирає відео, шифрує його й готує пакети</li><li><b>Nano SDR</b> (Zynq 7010): передає сигнал</li><li><b>Підсилювач і антена</b> під вашу частоту</li></ul></div>
+          <div class="node"><h3>Борт</h3><ul class="feat"><li><b>Камера</b>: цифрова або аналогова</li><li><b>Radxa ZERO 3W</b>: комп'ютер 65&nbsp;×&nbsp;30&nbsp;мм. Шифрує відео й сам запускає Nano&nbsp;SDR</li><li><b>Nano SDR</b> (Zynq 7010): передає сигнал</li><li><b>Підсилювач і антена</b> під вашу частоту</li></ul></div>
           <div class="air">s.Link<br>→</div>
           <div class="node"><h3>Земля</h3><ul class="feat"><li><b>Антена</b></li><li><b>Pluto+</b> (Zynq 7020): приймає й виправляє помилки</li><li><b>Ноутбук із Windows</b>: розшифровує відео</li><li><b>Elintir Kraban</b>: показує картинку</li></ul></div>
         </div>
-        <p class="onboard"><b>Radxa ZERO 3W</b> — бортовий комп'ютер на Linux, 65&nbsp;×&nbsp;30&nbsp;мм. Після ввімкнення сам завантажує нашу прошивку в Nano SDR, ноутбук на старті не потрібен.</p>
         <h3 class="cams">Які камери підходять</h3>
         <div class="three">
           <div><h3>IP-камера</h3><p>Наприклад, OpenIPC на сенсорі IMX415. Сама стискає відео в H.265 і віддає його Radxa кабелем.</p></div>
@@ -110,8 +82,16 @@
           <div><h3>Аналогова камера</h3><p>Під'єднується до Radxa через USB-перетворювач, далі відео йде вже цифрою й шифрованим. Налаштуємо під ваш борт.</p></div>
         </div>
       </section>
-      <section class="section wrap" id="modes">
-        <h2 class="h2">Режими</h2>
+      <section class="section wrap" id="specs">
+        <h2 class="h2">Характеристики</h2>
+        <div class="table"><table><tbody>
+          <tr><th>Відео</th><td>H.265, HD 720p</td></tr>
+          <tr><th>Частоти</th><td>325–6000&nbsp;МГц, під вашу антену й підсилювач</td></tr>
+          <tr><th>Хвиля</th><td>SC-FDMA</td></tr>
+          <tr><th>Виправлення помилок</th><td>LDPC 1/2, контрольна сума CRC-32</td></tr>
+          <tr><th>Шифрування</th><td>ChaCha20-Poly1305, ключ 256&nbsp;біт</td></tr>
+        </tbody></table></div>
+        <h3 class="cams">Шість режимів: далі або чіткіше</h3>
         <p class="lead">Перший режим тримає сигнал, приблизно на 18&nbsp;дБ слабший, ніж шостий. Перемикання йде між кадрами, без обриву зв'язку.</p>
         <div class="table modes"><table><thead><tr><th>Режим</th><th>Модуляція</th><th>Смуга, МГц</th><th>Радіо, Мбіт/с</th><th>Відео, Мбіт/с</th></tr></thead><tbody>
           <tr><th>1, найдалі</th><td>π/2-BPSK, повтор</td><td>1,92</td><td>0,39</td><td>0,11</td></tr>
@@ -122,30 +102,21 @@
           <tr><th>6, найшвидше</th><td>QPSK</td><td>15,36</td><td>10,5</td><td>7</td></tr>
         </tbody></table></div>
       </section>
-      <section class="section wrap" id="specs">
-        <h2 class="h2">Характеристики</h2>
-        <div class="table"><table><tbody>
-          <tr><th>Відео</th><td>H.265, HD 720p</td></tr>
-          <tr><th>Частоти</th><td>325–6000&nbsp;МГц, під вашу антену й підсилювач</td></tr>
-          <tr><th>Хвиля</th><td>SC-FDMA</td></tr>
-          <tr><th>Виправлення помилок</th><td>LDPC 1/2, контрольна сума CRC-32</td></tr>
-          <tr><th>Шифрування</th><td>ChaCha20-Poly1305, ключ 256&nbsp;біт</td></tr>
-          <tr><th>Обробка сигналу</th><td>У FPGA на самій платі, власний образ</td></tr>
-          <tr><th>Плати</th><td>Nano SDR на борту, Pluto+ 7020 на землі</td></tr>
-          <tr><th>Перегляд</th><td>Elintir Kraban на ноутбуці з Windows</td></tr>
-        </tbody></table></div>
-      </section>
       <section class="section wrap" id="manet">
         <p class="kicker">У розробці</p>
         <h2 class="h2">Активна MANET-мережа</h2>
-        <p class="lead">Зараз s.Link з'єднує борт і землю. Далі цифрове відео йтиме через кілька вузлів: кожен передає його наступному, не розшифровуючи. Так можна обійти перешкоду, дістати далі й змінити маршрут, коли вузол зник.</p>
+        <p class="lead">Цифрове відео йтиме через кілька вузлів, в обхід перешкод і далі, ніж дістає один лінк.</p>
+        <div class="three">
+          <div><h3>Ретрансляція в ефірі</h3><p>Вузол прийняв пакети відео на одній частоті й передав на іншій без змін. Ключа він не має, тож і відео не бачить.</p></div>
+          <div><h3>Вузли з'єднуються самі</h3><p>Дві плати в ефірі самі знаходять одна одну. Після з'єднання доходить 95% перевірочних пакетів, поки що на близькій відстані.</p></div>
+          <div><h3>Що тестуємо</h3><p>У комп'ютерній моделі мережа веде дві камери через ретранслятор, а коли він зник, камера переходить на запасний. Далі: відстань, потім три й чотири плати в ефірі.</p></div>
+        </div>
       </section>
     </main>
     <footer class="footer wrap">
       <span>© 2027 ТОВ «ЕЛІНТІР»</span>
-      <a href="/rassvet/">Рассвет</a>
       <span>Інженерія SDR і FPGA</span>
     </footer>
-    <script src="/assets/contact.js?v=3c3f2b3964" defer></script>
+    <script src="/assets/contact.js?v=892ad059fd" defer></script>
   </body>
 </html>

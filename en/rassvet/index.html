@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rassvet satellite tracking</title>
+    <meta name="description" content="Rassvet satellite tracking: calculated passes over a point and the history of air raid alerts.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/elintir-favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="/assets/site.css?v=892ad059fd">
+    <link rel="stylesheet" href="/rassvet/styles.css">
+    <link rel="stylesheet" href="/rassvet/light-theme.css?v=12">
+    <link rel="stylesheet" href="/rassvet/site-match.css?v=892ad059fd">
+    <script src="/rassvet/vendor_three-r128.min.js" defer></script>
+    <script src="/rassvet/vendor_orbitcontrols-r128.js" defer></script>
+    <script src="/en/rassvet/map-overlay.js?v=892ad059fd" defer></script>
+    <script src="/en/rassvet/terrain3d.js?v=892ad059fd" defer></script>
+    <script src="/en/rassvet/app.js?v=892ad059fd" defer></script>
+    <link rel="alternate" hreflang="uk" href="https://elintir.com/rassvet/">
+    <link rel="alternate" hreflang="en" href="https://elintir.com/en/rassvet/">
+    <link rel="canonical" href="https://elintir.com/en/rassvet/">
+    <meta property="og:title" content="Rassvet satellite tracking">
+    <meta property="og:description" content="Rassvet satellite tracking: calculated passes over a point and the history of air raid alerts.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://elintir.com/en/rassvet/">
+    <meta property="og:image" content="https://elintir.com/assets/shots/kraban-pc.jpg">
+  </head>
+  <body class="rs">
+    <header class="wrap">
+      <div class="topbar">
+        <a class="brand" href="/en/">
+          <img class="brand-mark" src="/assets/branding/elintir-logo-mark-mono.svg" alt="">
+          <span class="brand-text">
+            <span class="brand-name">ELINTIR</span>
+          </span>
+        </a>
+        <p class="slogan">SDR systems for<br>SIGINT and comms</p>
+        <nav aria-label="Main menu">
+          <a href="/en/kraban/">Kraban</a>
+          <a href="/en/s-link/">Link</a>
+          <a href="/en/rassvet/" aria-current="page">Rassvet</a>
+          <a href="/en/prices/">Prices</a>
+          <a href="/en/company/">Company</a>
+          <a href="/en/#contacts">Order</a>
+          <a class="lang" href="/rassvet/" hreflang="uk" lang="uk" aria-label="Українською"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#0057b7" d="M0 0h30v10H0z"/><path fill="#ffd700" d="M0 10h30v10H0z"/></svg>UA</a>
+        </nav>
+      </div>
+    </header>
+  <main class="wrap rassvet">
+    <section class="hero">
+      <h1>Rassvet satellite tracking</h1>
+      <p class="sub" id="header-range">loading…</p>
+    </section>
+    <div class="workspace">
+      <aside class="controls card" aria-label="Search by coordinates and date">
+        <h2>Search</h2>
+        <label>Latitude, °
+          <input id="lat" type="number" min="-90" max="90" step="any" value="50.4501" required inputmode="decimal">
+        </label>
+        <label>Longitude, °
+          <input id="lon" type="number" min="-180" max="180" step="any" value="30.5234" required inputmode="decimal">
+        </label>
+        <div class="coordinate-actions">
+          <button id="show" class="primary-button" type="button">Show this location</button>
+          <button id="locate" class="locate-button" type="button" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <p id="location-status" class="location-status" role="status" hidden></p>
+        <input id="region" type="hidden" value="31">
+        <div class="region-result" aria-live="polite">
+          <span>Alert district</span>
+          <strong id="region-label">Kyiv city</strong>
+          <small id="region-help">Set by the coordinates</small>
+        </div>
+        <div class="date-control">
+          <label for="date-scrub">Date <strong id="date-label">—</strong></label>
+          <input id="date-scrub" type="range" min="0" max="14" value="7" step="1" aria-label="Date within the available data">
+          <div class="date-ends"><span id="date-first">—</span><span id="date-last">—</span></div>
+        </div>
+        <input id="date" type="hidden">
+        <input id="time" type="hidden" value="09:45">
+      </aside>
+      <div class="results">
+        <section class="scene-card card" aria-label="Satellite positions compared with alerts">
+          <div class="scene-topline">
+            <div><span class="section-kicker">Sky over the point</span><h2 id="result-heading">Loading…</h2><p id="provenance">Loading data…</p></div>
+            <div class="status-chips"><span id="quality" class="quality-chip">GP</span><span id="alerts-chip" class="quality-chip old" hidden></span></div>
+          </div>
+          <div class="analysis-panel">
+            <div class="analysis-heading">
+              <div><span class="section-kicker">Comparison over the day</span><strong id="time-label">—</strong></div>
+              <label>Visibility threshold
+                <select id="threshold"><option value="0">0°</option><option value="5">5°</option><option value="10" selected>10°</option><option value="20">20°</option></select>
+              </label>
+            </div>
+            <div class="time-controls">
+              <button id="prev" type="button" aria-label="Ten minutes back">−10 min</button>
+              <input id="scrub" type="range" min="0" max="1439" step="1" value="585" aria-label="Time of day">
+              <button id="next" type="button" aria-label="Ten minutes forward">+10 min</button>
+              <button id="now" class="now-button" type="button" title="Back to the current date and time in Kyiv">Now</button>
+              <button id="play" class="play-button" type="button">Play</button>
+            </div>
+          </div>
+          <div class="terrain-heading"><h3>3D terrain and satellites</h3><span id="scene-live-label">RASSVET · GP</span></div>
+          <div class="terrain-stage">
+            <div id="terrain-viewport" class="terrain-viewport" aria-hidden="true">
+              <div class="scene-wash"></div>
+              <div class="scene-coordinates"><span>N · E · S · W</span><span id="terrain-height">Terrain loading…</span></div>
+              <div id="terrain-tooltip" class="terrain-tooltip" hidden></div>
+              <div class="scene-key">◈ calculated position</div>
+            </div>
+            <div class="terrain-controls">
+              <div class="relief-control">
+                <label for="relief-scale">Relief</label>
+                <output id="relief-value" for="relief-scale">100%</output>
+                <input id="relief-scale" type="range" min="1" max="4" step="1" value="4" orient="vertical" aria-label="Vertical terrain scale" aria-valuetext="100%">
+                <span>25%</span>
+              </div>
+              <div class="zoom-control">
+                <label for="zoom-scale">Zoom</label>
+                <output id="zoom-value" for="zoom-scale">4/5</output>
+                <input id="zoom-scale" type="range" min="1" max="5" step="1" value="4" orient="vertical" aria-label="Scene zoom" aria-valuetext="4 of 5">
+                <span>1/5</span>
+              </div>
+            </div>
+          </div>
+          <div class="scene-foot"><p id="terrain-status">Loading the 3D elevation model…</p><span>Drag to rotate · zoom with Ctrl + wheel or two fingers</span></div>
+          <p class="scene-source">Terrain: <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">© Mapterhorn</a>. Roads and names: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
+          <div class="key-metrics">
+            <div><span>Satellites above threshold</span><strong id="count">—</strong><small id="count-note">calculated, not received</small></div>
+            <div><span>Highest angle</span><strong id="highest">—</strong><small>above this point</small></div>
+            <div><span>Alert</span><strong id="alert-short">—</strong><small id="alert-detail">for the selected district</small></div>
+          </div>
+          <div class="timeline-panel">
+            <div class="timeline-row"><span>Satellites</span><span id="coverage-total">—</span></div>
+            <div id="coverage-track" class="track coverage-track" aria-label="Predicted visibility intervals"></div>
+            <div class="timeline-row"><span>Alerts</span><span id="alert-total">—</span></div>
+            <div id="alert-track" class="track alert-track" aria-label="Alert intervals in the selected district"></div>
+            <div class="ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+            <p id="alert-explanation" class="alert-explanation" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="details-grid">
+          <article class="list-card card">
+            <div class="card-heading"><h2>Above the horizon at this time</h2><span id="visible-count"></span></div>
+            <div id="sat-list" class="sat-list"></div>
+            <div id="sat-detail" class="sat-detail" aria-live="polite">Select a satellite.</div>
+          </article>
+          <article class="pass-card card">
+            <div class="card-heading"><h2>Upcoming passes</h2><span>above threshold</span></div>
+            <div id="pass-list" class="pass-list"></div>
+          </article>
+        </section>
+        <details class="sky-card card">
+          <summary>2D sky map <span>zenith at the centre</span></summary>
+          <svg id="skyplot" viewBox="0 0 440 440" role="img" aria-label="Sky above the selected point">
+            <circle class="sky-disk" cx="220" cy="220" r="168"></circle>
+            <circle class="sky-ring" cx="220" cy="220" r="112"></circle>
+            <circle class="sky-ring" cx="220" cy="220" r="56"></circle>
+            <path class="sky-axis" d="M52 220H388M220 52V388"></path>
+            <text x="220" y="29" text-anchor="middle">N</text><text x="413" y="225" text-anchor="middle">E</text>
+            <text x="220" y="423" text-anchor="middle">S</text><text x="27" y="225" text-anchor="middle">W</text>
+            <text class="ring-label" x="226" y="111">60°</text><text class="ring-label" x="226" y="167">30°</text>
+            <g id="sky-marks"></g>
+          </svg>
+        </details>
+      </div>
+    </div>
+    <details class="method card">
+      <summary>Data sources and limits</summary>
+      <div>
+        <p>Satellite positions are calculated from GP/OMM orbital elements. Visibility does not mean a signal was transmitted or that there is a link to an attack. An alert covers a district and a time interval, not an exact point of impact.</p>
+        <p>Past days use archived GP; future days extrapolate the latest GP, and accuracy drops with time. Alert history is loaded only for selected districts of Kyiv and Lviv regions and for Kyiv city.</p>
+        <div class="source-links"><a href="https://devs.alerts.in.ua/" target="_blank" rel="noopener">alerts.in.ua</a><a href="https://celestrak.org/NORAD/documentation/gp-data-formats.php" target="_blank" rel="noopener">CelesTrak GP</a><a href="https://github.com/slawomirmatuszak/ukrainian_geodata" target="_blank" rel="noopener">District boundaries · CC BY 4.0</a><a href="https://github.com/wmgeolab/geoBoundaries" target="_blank" rel="noopener">Kyiv boundary · ODbL 1.0</a></div>
+      </div>
+    </details>
+    <details class="method card research-card">
+      <summary>For researchers <span>JSON · CSV</span></summary>
+      <div>
+        <p>Orbit and alert data are available as files from this site without a key. Satellite positions are calculated every minute; this is a position forecast, not confirmation of a radio signal.</p>
+        <div class="research-links">
+          <a href="/rassvet/data/manifest.json" target="_blank" rel="noopener">Data window and update time · JSON</a>
+          <a id="daily-json" href="/rassvet/data/2026-11-23.json" target="_blank" rel="noopener">Orbits for the selected date · JSON</a>
+          <a href="/rassvet/data/latest-gp.json" target="_blank" rel="noopener">Latest GP · JSON</a>
+          <a href="/rassvet/data/README.md" target="_blank" rel="noopener">Data format and decoding example (in Ukrainian)</a>
+        </div>
+        <button id="export-passes" class="research-export" type="button">Download pass CSV for this point</button>
+        <p>The CSV contains UTC time, NORAD ID, pass start and end, peak angle, azimuth and range, visibility threshold and GP age.</p>
+      </div>
+    </details>
+    <p class="note">A research visualisation. Do not use it as a danger warning.</p>
+  </main>
+    <footer class="footer wrap">
+      <span>© 2027 ELINTIR LLC</span>
+      <span>SDR and FPGA engineering</span>
+    </footer>
+    <script src="/assets/contact.js?v=892ad059fd" defer></script>
+  </body>
+</html>

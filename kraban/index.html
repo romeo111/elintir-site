@@ -10,11 +10,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="/assets/site.css?v=3c3f2b3964">
-    <script src="/assets/devices.js?v=3c3f2b3964" defer></script>
-    <script src="/assets/tour.js?v=3c3f2b3964" defer></script>
-    <script src="/assets/contact.js?v=3c3f2b3964" defer></script>
+    <link rel="stylesheet" href="/assets/site.css?v=892ad059fd">
+    <script src="/assets/devices.js?v=892ad059fd" defer></script>
+    <script src="/assets/tour.js?v=892ad059fd" defer></script>
+    <script src="/assets/contact.js?v=892ad059fd" defer></script>
     <noscript><style>.live .tour-tabs, .live .next { display: none; } .live .steps { display: block; } .live .step { visibility: visible; opacity: 1; margin-bottom: 55px; }</style></noscript>
+    <link rel="alternate" hreflang="uk" href="https://elintir.com/kraban/">
+    <link rel="alternate" hreflang="en" href="https://elintir.com/en/kraban/">
     <link rel="canonical" href="https://elintir.com/kraban/">
     <meta property="og:title" content="Elintir Kraban: радіомоніторинг на телефоні, планшеті й ноутбуці">
     <meta property="og:description" content="Elintir Kraban: спектр 70–6000 МГц, відео з FPV-дронів і детектори сигналів на недорогих SDR-платах. Android і Windows.">
@@ -35,10 +37,11 @@
         <nav aria-label="Основна навігація">
           <a href="/kraban/" aria-current="page">Kraban</a>
           <a href="/s-link/">Зв'язок</a>
+          <a href="/rassvet/">Рассвет</a>
           <a href="/prices/">Ціни</a>
           <a href="/company/">Компанія</a>
           <a href="/#contacts">Замовити</a>
-          <a class="lang" href="/en/" hreflang="en">EN</a>
+          <a class="lang" href="/en/kraban/" hreflang="en" lang="en" aria-label="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg>EN</a>
         </nav>
       </div>
     </header>
@@ -61,9 +64,9 @@
       </section>
       <section class="wrap tour live" aria-label="Що вміє Kraban">
         <div class="tour-tabs" role="tablist" aria-label="Режими Kraban">
-          <button type="button" role="tab" id="tab-video" aria-controls="video" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>Відео</button>
-          <button type="button" role="tab" id="tab-spectrum" aria-controls="spectrum" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M6 17v-5M10 17V4M14 17V9M18 17v-3"/></svg>Спектр</button>
-          <button type="button" role="tab" id="tab-detector" aria-controls="detector" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.7 15.7L21 21M7 10.5h2l1.5-3 1.5 6 1-3h1.5"/></svg>Детектор</button>
+          <button type="button" role="tab" id="tab-video" aria-controls="video" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/><circle class="i-rec" cx="6.5" cy="10" r="1.4"/></svg>Відео</button>
+          <button type="button" role="tab" id="tab-spectrum" aria-controls="spectrum" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18"/><g class="i-bars"><path d="M6 17v-5"/><path d="M10 17V4"/><path d="M14 17V9"/><path d="M18 17v-3"/></g></svg>Спектр</button>
+          <button type="button" role="tab" id="tab-detector" aria-controls="detector" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.7 15.7L21 21"/><path class="i-pulse" pathLength="1" d="M7 10.5h2l1.5-3 1.5 6 1-3h1.5"/></svg>Детектор</button>
         </div>
         <div class="steps">
           <div class="step on" role="tabpanel" id="video" aria-labelledby="tab-video">
@@ -113,7 +116,7 @@
             </div>
             <div class="step-text">
               <h2>Доступна радіорозвідка</h2>
-              <p>Професійний огляд спектра: наживо до 90&nbsp;МГц на Pluto+ з Windows і 50&nbsp;МГц на Nano SDR. Спектр рахує сама плата, тому вистачає звичайного телефона чи ноутбука.</p>
+              <p>Професійний огляд спектра: наживо до 90&nbsp;МГц на Nano SDR і Pluto+ з Windows, 50&nbsp;МГц на телефоні чи планшеті. Спектр рахує сама плата, тому вистачає звичайного телефона чи ноутбука.</p>
               <table class="vs">
                 <thead><tr><td></td><th scope="col">Kraban</th><th scope="col">Сток</th></tr></thead>
                 <tbody>
@@ -164,7 +167,7 @@
           <div>
             <svg class="info" viewBox="0 0 196 72" role="img" aria-label="Чип AD936x із заводською прошивкою показує 56 МГц, Kraban 90 МГц"><rect y="0" width="122" height="30" rx="4" fill="#d4d4d4"/><text x="7" y="20" fill="#333">AD936x: 56 MHz</text><text x="131" y="20" fill="#585858">сток</text><rect y="40" width="196" height="30" rx="4" fill="#0f7f4f"/><text x="7" y="60" fill="#fff">Kraban: 90 MHz</text></svg>
             <h3>90&nbsp;MHz unlocked RTBW</h3>
-            <p>Стільки ефіру видно наживо за раз, без заводського обмеження. Діапазон 70–6000&nbsp;MHz. Потрібні Pluto+ і Windows.</p>
+            <p>Стільки ефіру видно наживо за раз, без заводського обмеження. Діапазон 70–6000&nbsp;MHz. Потрібні Nano SDR або Pluto+ і Windows.</p>
           </div>
           <div>
             <svg class="info" viewBox="0 0 196 72" role="img" aria-label="Дві антени працюють разом"><g fill="none" stroke="#0f7f4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 66V30M22 66h20M20 42a17 17 0 0 1 0-24M44 42a17 17 0 0 0 0-24M12 50a28 28 0 0 1 0-40M52 50a28 28 0 0 0 0-40"/><circle cx="32" cy="30" r="3.5" fill="#0f7f4f"/><path d="M74 36h16M82 28v16"/><path d="M132 66V30M122 66h20M120 42a17 17 0 0 1 0-24M144 42a17 17 0 0 0 0-24M112 50a28 28 0 0 1 0-40M152 50a28 28 0 0 0 0-40"/><circle cx="132" cy="30" r="3.5" fill="#0f7f4f"/></g></svg>
@@ -189,7 +192,6 @@
     </main>
     <footer class="footer wrap">
       <span>© 2027 ТОВ «ЕЛІНТІР»</span>
-      <a href="/rassvet/">Рассвет</a>
       <span>Інженерія SDR і FPGA</span>
     </footer>
   </body>

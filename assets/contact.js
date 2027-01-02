@@ -10,7 +10,11 @@
     lead: "Tell us what you need and how to reach you — the message goes straight to our inbox.",
     topic: "Topic",
     topics: [
+      "Kraban for a unit",
       "Order Kraban",
+      "Kraban app",
+      "App, SDR and antenna",
+      "Demo or consultation",
       "Order s.Link",
       "Integration and partnership",
       "Other"

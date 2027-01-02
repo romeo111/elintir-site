@@ -8,6 +8,7 @@
   tour.classList.add("live");
 
   function show(next) {
+    tour.style.setProperty("--tab", next);
     tabs.forEach(function (tab, k) {
       var on = k === next;
       tab.setAttribute("aria-selected", String(on));
